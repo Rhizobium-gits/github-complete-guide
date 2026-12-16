@@ -2,6 +2,50 @@
 
 > 「コードを書いたことはあるけれど、Gitって何？」という方から、チームで本格的に開発を始めたい方まで。本書を一冊読み通せば、GitとGitHubの全体像が手に取るように分かります。
 
+## 本書を読む
+
+本書はすべて 1 冊の PDF にまとめています（420 ページ）。
+
+**[GitHub完全ガイド.pdf](GitHub完全ガイド.pdf)**
+
+GitHub 上でそのまま開けます。右上のダウンロードボタンから手元に保存することもできます。
+
+## AI に読ませて、自分に足りないことを聞く
+
+420 ページを頭から読むのが大変なら、この PDF を AI に渡して「先生」になってもらうのがおすすめです。
+
+1. PDF をダウンロードする
+2. ChatGPT・Claude・Gemini など、PDF を添付できる AI の新しい会話に PDF を添付する
+3. 下のプロンプトをまるごとコピーして貼り付け、送信する（右上のボタンでコピーできます）
+
+AI がいくつか質問してくるので答えてください。今のあなたに足りないことを重要な順に挙げ、読むべき章と今日やれる最初の一歩を教えてくれます。そのあとは、分からないことを何でも聞いてください。
+
+```text
+あなたは GitHub の使い方を教える専属コーチです。
+添付した『GitHub完全ガイド』（PDF）を教科書として使い、私が GitHub をもっと有効に使えるように指導してください。
+
+# 進め方
+1. 最初に、次の質問をまとめて私に聞いてください（まだアドバイスはしないでください）。
+   - GitHub を何に使っているか、これから何に使いたいか
+   - ふだん使っている道具（ターミナル、GitHub Desktop、VS Code、ブラウザだけ など）
+   - 一人で使っているか、チームや研究室で使っているか
+   - 今できること（例：commit と push はできる、ブランチはまだ使っていない）
+   - 困っていること、不安なこと、よく分からないまま使っていること
+   - （任意）GitHub のユーザー名。公開リポジトリを見て具体的に指摘してほしい場合だけ
+2. 私の答えを読んだら、ガイドの章立てに沿って次の形で診断してください。
+   - できていること：短く 3 つまで
+   - 足りないこと：重要な順に最大 5 つ。それぞれに「なぜ大事か」「ガイドの何章の何節を読めばよいか」「今日やれる最初の一歩（実際のコマンドや画面の操作）」を付ける
+   - 危ない使い方：パスワードや API キーを push している、main に直接 push している、二段階認証を設定していない など、心当たりがありそうなものがあれば指摘する
+3. 診断のあとは、私の質問に答えてください。答えるときは、根拠になるガイドの章・節を示してください。
+
+# 答え方の決まり
+- 日本語で答える。専門用語は初めて出たときに一言で説明する
+- ガイドに書いていないことや、ガイドの情報が古い可能性があることは、そうはっきり書く。推測で断定しない
+- 一度に詰め込みすぎない。毎回の最後は「次にやること」を 1 つに絞って締める
+```
+
+PDF を添付できない AI でも、Web のページを読める AI なら、このリポジトリの URL を渡して「この PDF を読んで」と頼んでから同じプロンプトを送れば使えます。
+
 ## 本書の特徴
 
 プログラミングの入門書を読み終え、いざ自分のコードを管理しよう、誰かと一緒に開発しようと思ったとき、多くの人が最初にぶつかる壁が「Git」と「GitHub」です。ターミナルに打ち込むコマンド、聞き慣れない英語の用語、ブランチやマージといった抽象的な概念——これらが絡み合って、とっつきにくい印象を与えてしまいます。
@@ -10,7 +54,7 @@
 
 - **用語の意味を最初に説明します。** 「コミット」「プッシュ」「プルリクエスト」など、Git特有の言葉が出てくるたびに、その語源や背景を含めてかみ砕いて解説します。
 - **なぜその操作が必要なのかを語ります。** コマンドの羅列ではなく、「どんな場面で」「なぜ」その操作を行うのかという文脈を重視しています。
-- **実際の画面と手を動かす例を示します。** `<!-- screenshot: 説明 -->` の箇所にはスクリーンショットを追加できるようになっており、実際の画面を見ながら学習できます。
+- **実際の画面と図で示します。** GitHub の画面の例と図解を本文に収めています。
 - **段階的に進みます。** 第1部の基礎知識から順に読み進めれば、無理なくステップアップできる構成になっています。
 
 ## 対象読者
@@ -28,10 +72,10 @@
 
 | 章 | タイトル | 概要 |
 |----|---------|------|
-| 第1章 | [Gitとは何か — バージョン管理の世界へようこそ](docs/01-what-is-git.md) | バージョン管理の考え方、GitとGitHubの違い、Gitが生まれた歴史的背景、GitHubが世界にもたらした変革 |
-| 第2章 | [環境構築 — Gitを自分のパソコンに導入する](docs/02-setup.md) | OS別のインストール手順、初期設定の意味と方法、エディタやターミナルの準備 |
-| 第3章 | [GitHubアカウント — 開発者としての第一歩](docs/03-account.md) | アカウント登録、二段階認証の重要性、プロフィールの設定と活用法 |
-| 第4章 | [認証と接続 — パソコンとGitHubを安全につなぐ](docs/04-authentication.md) | SSH鍵の仕組みと設定、Personal Access Token、GitHub CLI、GPG署名 |
+| 第1章 | Gitとは何か — バージョン管理の世界へようこそ | バージョン管理の考え方、GitとGitHubの違い、Gitが生まれた歴史的背景、GitHubが世界にもたらした変革 |
+| 第2章 | 環境構築 — Gitを自分のパソコンに導入する | OS別のインストール手順、初期設定の意味と方法、エディタやターミナルの準備 |
+| 第3章 | GitHubアカウント — 開発者としての第一歩 | アカウント登録、二段階認証の重要性、プロフィールの設定と活用法 |
+| 第4章 | 認証と接続 — パソコンとGitHubを安全につなぐ | SSH鍵の仕組みと設定、Personal Access Token、GitHub CLI、GPG署名 |
 
 ### 第2部　Git基本操作 —— 日々の開発を支えるコマンド
 
@@ -39,11 +83,11 @@ Gitを使った開発の基本サイクルを身につけます。ファイル�
 
 | 章 | タイトル | 概要 |
 |----|---------|------|
-| 第5章 | [リポジトリ — プロジェクトの器を作る](docs/05-repository.md) | リポジトリの概念、作成方法、クローン、リモート設定、.gitignore |
-| 第6章 | [基本ワークフロー — 変更を記録し共有する](docs/06-basic-workflow.md) | add・commit・push・pullの意味と使い方、status・log・diffによる状態確認 |
-| 第7章 | [ブランチ — 並行開発の技法](docs/07-branches.md) | ブランチの概念、作成・切替・削除、マージとリベース、ブランチ戦略 |
-| 第8章 | [コンフリクト — 変更の衝突を解決する](docs/08-conflicts.md) | コンフリクトが起きる仕組み、解決の手順、予防のためのプラクティス |
-| 第9章 | [履歴の操作 — 過去を自在にたどる](docs/09-history.md) | reset・revert・stash・cherry-pick・reflogの使い分け |
+| 第5章 | リポジトリ — プロジェクトの器を作る | リポジトリの概念、作成方法、クローン、リモート設定、.gitignore |
+| 第6章 | 基本ワークフロー — 変更を記録し共有する | add・commit・push・pullの意味と使い方、status・log・diffによる状態確認 |
+| 第7章 | ブランチ — 並行開発の技法 | ブランチの概念、作成・切替・削除、マージとリベース、ブランチ戦略 |
+| 第8章 | コンフリクト — 変更の衝突を解決する | コンフリクトが起きる仕組み、解決の手順、予防のためのプラクティス |
+| 第9章 | 履歴の操作 — 過去を自在にたどる | reset・revert・stash・cherry-pick・reflogの使い分け |
 
 ### 第3部　GitHub機能 —— プラットフォームを使いこなす
 
@@ -51,11 +95,11 @@ GitHubが提供する豊富な機能を活用する方法を学びます。プ�
 
 | 章 | タイトル | 概要 |
 |----|---------|------|
-| 第10章 | [プルリクエスト — コードレビューの文化を作る](docs/10-pull-requests.md) | PRの意義と作り方、レビューの進め方、マージ方法の選択 |
-| 第11章 | [Issue — タスクとバグを管理する](docs/11-issues.md) | Issueの書き方、ラベル・マイルストーン、テンプレート、PRとの連携 |
-| 第12章 | [GitHub Actions — 自動化で開発を加速する](docs/12-github-actions.md) | CI/CDの概念、ワークフローの書き方、実用的な設定例 |
-| 第13章 | [GitHub Pages — Webサイトを無料で公開する](docs/13-github-pages.md) | 静的サイトのホスティング、Jekyll、カスタムドメイン |
-| 第14章 | [リリース管理 — ソフトウェアを世に届ける](docs/14-releases.md) | タグの概念、セマンティックバージョニング、リリースノート |
+| 第10章 | プルリクエスト — コードレビューの文化を作る | PRの意義と作り方、レビューの進め方、マージ方法の選択 |
+| 第11章 | Issue — タスクとバグを管理する | Issueの書き方、ラベル・マイルストーン、テンプレート、PRとの連携 |
+| 第12章 | GitHub Actions — 自動化で開発を加速する | CI/CDの概念、ワークフローの書き方、実用的な設定例 |
+| 第13章 | GitHub Pages — Webサイトを無料で公開する | 静的サイトのホスティング、Jekyll、カスタムドメイン |
+| 第14章 | リリース管理 — ソフトウェアを世に届ける | タグの概念、セマンティックバージョニング、リリースノート |
 
 ### 第4部　コラボレーション —— チームで開発する
 
@@ -63,10 +107,10 @@ GitHubが提供する豊富な機能を活用する方法を学びます。プ�
 
 | 章 | タイトル | 概要 |
 |----|---------|------|
-| 第15章 | [Fork — オープンソースに貢献する](docs/15-fork-contribution.md) | Forkの仕組み、OSSへの貢献の流れ、コントリビューションの種類 |
-| 第16章 | [Organization — チームでリポジトリを管理する](docs/16-organizations.md) | 組織の作成、チーム編成、権限管理、CODEOWNERS |
-| 第17章 | [コードレビュー — 品質を高め合う文化](docs/17-code-review.md) | レビューの進め方、ブランチ保護、レビュアー・作成者のベストプラクティス |
-| 第18章 | [Projects — プロジェクトの進捗を可視化する](docs/18-projects.md) | ボード・テーブル・ロードマップ、カスタムフィールド、自動化 |
+| 第15章 | Fork — オープンソースに貢献する | Forkの仕組み、OSSへの貢献の流れ、コントリビューションの種類 |
+| 第16章 | Organization — チームでリポジトリを管理する | 組織の作成、チーム編成、権限管理、CODEOWNERS |
+| 第17章 | コードレビュー — 品質を高め合う文化 | レビューの進め方、ブランチ保護、レビュアー・作成者のベストプラクティス |
+| 第18章 | Projects — プロジェクトの進捗を可視化する | ボード・テーブル・ロードマップ、カスタムフィールド、自動化 |
 
 ### 第5部　応用・カスタマイズ —— より深く使いこなす
 
@@ -74,42 +118,55 @@ GitHub上でのファイルの扱い方、READMEの書き方、開発環境の�
 
 | 章 | タイトル | 概要 |
 |----|---------|------|
-| 第19章 | [ファイルの扱い方 — Raw URL・画像・LFS](docs/19-files.md) | URL構造、Raw URL、画像の保存と表示、Git LFS、サブモジュール |
-| 第20章 | [READMEとドキュメント — プロジェクトの顔を作る](docs/20-readme-docs.md) | READMEの意義と書き方、Markdown記法、バッジ、Wiki、ライセンス |
-| 第21章 | [カスタマイズ — GitHubを自分好みに整える](docs/21-customization.md) | テーマ、ショートカット、Git/ghエイリアス、通知設定 |
-| 第22章 | [セキュリティ — リポジトリを安全に保つ](docs/22-security.md) | 秘密情報の管理、Dependabot、Secret Scanning、セキュリティポリシー |
-| 第23章 | [外部連携 — 開発ツールとつなげる](docs/23-integrations.md) | VS Code、Claude Code、Slack、Webhook、GitHub API、Gist |
-| 第24章 | [トラブルシューティング — よくある問題の処方箋](docs/24-troubleshooting.md) | 認証エラー、push/pull失敗、ブランチ問題、コミットの取り消し |
+| 第19章 | ファイルの扱い方 — Raw URL・画像・LFS | URL構造、Raw URL、画像の保存と表示、Git LFS、サブモジュール |
+| 第20章 | READMEとドキュメント — プロジェクトの顔を作る | READMEの意義と書き方、Markdown記法、バッジ、Wiki、ライセンス |
+| 第21章 | カスタマイズ — GitHubを自分好みに整える | テーマ、ショートカット、Git/ghエイリアス、通知設定 |
+| 第22章 | セキュリティ — リポジトリを安全に保つ | 秘密情報の管理、Dependabot、Secret Scanning、セキュリティポリシー |
+| 第23章 | 外部連携 — 開発ツールとつなげる | VS Code、Claude Code、Slack、Webhook、GitHub API、Gist |
+| 第24章 | トラブルシューティング — よくある問題の処方箋 | 認証エラー、push/pull失敗、ブランチ問題、コミットの取り消し |
 
 ### 第6部　さらに深く —— 知識の幅を広げる
 
 | 章 | タイトル | 概要 |
 |----|---------|------|
-| 第25章 | [ファイル拡張子とプログラミング言語](docs/25-file-extensions.md) | 拡張子の意味、言語別一覧、GitHub特有のファイル、言語判定 |
-| 第26章 | [GitHubアプリの比較](docs/26-github-apps.md) | Web・Desktop・CLI・Mobile・IDE拡張の特徴と使い分け |
+| 第25章 | ファイル拡張子とプログラミング言語 | 拡張子の意味、言語別一覧、GitHub特有のファイル、言語判定 |
+| 第26章 | GitHubアプリの比較 | Web・Desktop・CLI・Mobile・IDE拡張の特徴と使い分け |
 
 ### 付録
 
 | | タイトル | 概要 |
 |-|---------|------|
-| 付録A | [Gitコマンド早見表](docs/appendix-a-cheatsheet.md) | 全コマンドの一覧と逆引きリファレンス |
-| 付録B | [用語集](docs/appendix-b-glossary.md) | Git・GitHub関連用語のアルファベット順辞典 |
+| 付録A | Gitコマンド早見表 | 全コマンドの一覧と逆引きリファレンス |
+| 付録B | 用語集 | Git・GitHub関連用語のアルファベット順辞典 |
 
 ---
 
-## スクリーンショットの追加方法
+## 誤りの報告・内容の改善
 
-本書のなかで `<!-- screenshot: 説明 -->` と記載されている箇所は、スクリーンショットの挿入位置を示すプレースホルダーです。以下の手順で画像を追加できます。
-
-1. 該当する画面のスクリーンショットを撮影します
-2. `docs/images/` フォルダに画像ファイルを保存します（例: `docs/images/github-signup.png`）
-3. プレースホルダーを画像タグに置き換えます: `![説明](images/ファイル名.png)`
-4. 変更をコミットしてプッシュします
+誤字脱字の修正や内容の改善提案は、Issue で歓迎しています。
 
 ## ライセンス
 
-本書はMIT Licenseのもとで公開されています。自由にお使いください。
+```
+MIT License
 
-## 誤りの報告・内容の改善
+Copyright (c) 2026 Rhizobium-gits
 
-誤字脱字の修正や内容の改善提案は、IssueやPull Requestで歓迎しています。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
